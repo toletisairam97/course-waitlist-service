@@ -78,7 +78,26 @@ def test_prerequisite_unknown_and_invalid_requests(client: TestClient) -> None:
     assert unknown.json()["detail"]["code"] == "unknown_learner"
     assert invalid.status_code == 422
     assert malformed.status_code == 422
+    assert invalid.json()["detail"] == malformed.json()["detail"] == {
+        "code": "invalid_request",
+        "message": "Request body is invalid",
+    }
     assert client.get("/course/status").json() == before
+
+
+def test_openapi_documents_custom_error_response_schema(client: TestClient) -> None:
+    schema = client.get("/openapi.json").json()
+
+    for path in ("/enroll", "/drop"):
+        responses = schema["paths"][path]["post"]["responses"]
+        for status_code in ("404", "409", "422"):
+            assert responses[status_code]["content"]["application/json"]["schema"] == {
+                "$ref": "#/components/schemas/ErrorResponse"
+            }
+
+    assert schema["components"]["schemas"]["ErrorResponse"]["properties"] == {
+        "detail": {"$ref": "#/components/schemas/ErrorDetail"}
+    }
 
 
 def test_course_status_response(client: TestClient) -> None:

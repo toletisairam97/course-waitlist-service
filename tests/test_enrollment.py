@@ -12,6 +12,12 @@ def assert_invariants(service: EnrollmentService) -> None:
     assert not set(status.enrolled_learners).intersection(status.waitlist)
 
 
+@pytest.mark.parametrize("capacity", [0, -1, 1.5, True, "2", None])
+def test_capacity_must_be_a_positive_integer(capacity: object) -> None:
+    with pytest.raises(ValueError, match="positive integer"):
+        EnrollmentService(capacity=capacity)
+
+
 def test_eligible_learner_enrolls_with_available_capacity() -> None:
     service = EnrollmentService(capacity=2)
 

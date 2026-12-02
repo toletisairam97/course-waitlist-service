@@ -58,3 +58,84 @@ The warning says Starlette's `TestClient` use of `httpx` is deprecated in favor 
 - [ ] Add a rubric evaluation if `Course-Registration-Rubric-Score.md` becomes available.
 
 No candidate approval, independent test execution, official score, or human code review is claimed here.
+
+## Final Review Cycle (2026-12-02)
+
+### Prompt Provided to Copilot
+
+The actual review prompt submitted in this session was:
+
+> Act as a Senior Software Engineer performing the final review of my Course Waitlist engineering assessment.
+>
+> The implementation is already completed and published at:
+>
+> [https://github.com/toletisairam97/course-waitlist-service](https://github.com/toletisairam97/course-waitlist-service)
+>
+> Review and correct the existing project without rebuilding it or introducing unnecessary features.
+>
+> The following issues were identified during an external ChatGPT repository review:
+>
+> 1. README.md contains committed Git merge conflict markers and a duplicate project description. Remove the markers and retain the complete professional README.
+> 2. .gitignore contains committed Git merge conflict markers. Clean up the file and preserve all necessary Python, virtual environment, cache, environment variable and credential exclusion rules.
+> 3. An unexpected file named "tatus" exists in the repository root. Inspect its contents and remove it if it is an accidentally generated file.
+> 4. Scan the entire tracked repository for remaining Git merge conflict markers.
+> 5. Review app/main.py, app/models.py, app/service.py and app/storage.py for capacity violations, duplicate requests, FIFO promotion, prerequisite validation, invalid drops, race conditions and deadlocks.
+> 6. Review the consistency of API validation errors and custom business error responses.
+> 7. Review concurrency tests and introduce appropriate timeouts where practical to avoid indefinite test execution.
+> 8. Investigate the existing Starlette/HTTPX deprecation warning. Do not blindly upgrade dependencies or suppress the warning without understanding the cause.
+> 9. Review requirements.txt and verify that dependencies can be installed in a clean Python environment.
+> 10. Review docs/ai-usage-record.md. Accurately record this external ChatGPT review, the actual prompt, findings, AI-assisted corrections and verification results. Include the complete original implementation prompt if available and permitted to be shared.
+> 11. Document any accepted, modified or rejected AI suggestions. Do not fabricate candidate approvals or independent human review.
+> 12. Run the complete automated test suite and focused concurrency tests.
+> 13. Update docs/verification-report.md with actual test execution results.
+> 14. Review the documented eligibility assumptions, including whether restored eligibility triggers immediate promotion or waits for the next valid operation.
+> 15. Review all changes against the original assessment acceptance criteria and scope boundaries.
+>
+> Do not add Docker, Kubernetes, Terraform, frontend, databases, CI/CD pipelines or other out-of-scope functionality.
+>
+> Do not commit or push automatically.
+>
+> At completion, provide:
+>
+> - Issues identified.
+> - Issues corrected.
+> - Files modified.
+> - Actual test execution results.
+> - Remaining warnings and limitations.
+> - Candidate review checklist.
+> - Exact Git commands to commit and push the final changes.
+>
+> Clearly distinguish AI-performed verification from independent candidate verification.
+>
+> Proceed with the review and necessary corrections.
+
+The external ChatGPT review's own original prompt or transcript was not included in the repository or supplied separately; only the 15 findings above were provided. No content is invented on its behalf. The original implementation assessment prompt is archived in [original-implementation-prompt.md](original-implementation-prompt.md), reproduced from the conversation with Markdown table/code formatting normalized.
+
+### Findings, Suggestions, and Disposition
+
+| Finding or suggestion | Result and disposition |
+|---|---|
+| README had committed conflict markers and a duplicate trailing project description. | Accepted and corrected: retained the full professional README, removed markers and duplicate. |
+| `.gitignore` had committed conflict markers. | Accepted and corrected: retained the Python template's environment/cache/build exclusions and added local environment and credential patterns, with `.env.example` explicitly allowed. |
+| Root `tatus` file may be generated. | Inspected `HEAD:tatus`: it contained an 18-line Git diff-stat output. It was absent from the working tree and its deletion was already staged before this review. Preserved that staged deletion without staging or altering it. |
+| Scan tracked repository for markers. | Accepted: after correction, `git grep` reported no remaining conflict markers in tracked working-tree files. |
+| Capacity, state transitions, FIFO, eligibility, drop, locking review. | Review found a real invalid-configuration edge case: `capacity=1.5` passed storage initialization, enrollment mutated state, then Pydantic response construction raised. Accepted correction: storage now requires a positive non-boolean integer; six invalid capacity cases were added. No additional valid-capacity race/deadlock defect was found. |
+| Validation errors and business errors should be consistent. | Accepted: FastAPI request validation now returns the same `{detail: {code, message}}` shape as business errors; API tests assert the shape and invalid requests leave state unchanged. |
+| Swagger should describe the normalized runtime error response. | Accepted: review confirmed OpenAPI still described FastAPI's default `HTTPValidationError`; added explicit `ErrorResponse` schemas for 404/409/422 on both write routes and a contract test. |
+| Concurrency tests should not hang indefinitely. | Accepted: added 10-second barrier waits, 15-second future waits, `pytest-timeout==2.4.0`, and 20-second hard test timeouts using its thread method. |
+| Investigate Starlette/HTTPX warning. | Investigated Starlette 1.10.0 source. `TestClient` prefers `httpx2`; with the assessment-required HTTPX 0.29.0 it deliberately falls back and emits `StarletteDeprecationWarning`. Modified suggestion: did not add `httpx2`, pin/downgrade Starlette, upgrade HTTPX, or suppress the warning; retained the assessment's HTTPX test stack and documented the known warning. |
+| Install declared dependencies cleanly and run full/focused tests. | Accepted and executed in a newly-created temporary Python 3.14.7 environment; exact results are in [verification-report.md](verification-report.md). |
+| Eligibility restoration timing. | Accepted: documented that changing eligibility alone does not promote. A retained learner is reconsidered on the next valid non-duplicate enrollment request or successful drop; added an assertion for the open-seat state before that next operation. |
+| Stay within scope and avoid false human-review claims. | Accepted: no infrastructure/frontend/database features added; candidate review remains pending. |
+
+No suggestions were rejected as technically wrong. The HTTPX remedy was modified to preserve the explicit assessment dependency requirement while making the deprecation cause and remaining warning clear.
+
+### AI-Performed Verification
+
+- Clean temporary venv creation and `pip install -r requirements.txt`: succeeded on Python 3.14.7, including the newly declared `pytest-timeout==2.4.0`.
+- `pytest -v` in that environment: **34 passed, 1 warning, 0 failed**.
+- `pytest -v tests/test_concurrency.py` in that environment: **3 passed, 1 warning, 0 failed**.
+- The warning is Starlette 1.10.0's intentional HTTPX fallback deprecation; it remains visible and is not suppressed.
+- `git grep` conflict-marker scan after cleanup: no matches.
+
+These are AI-performed checks only. The candidate must independently inspect the changes, run the documented commands, and complete the checklist above; no candidate approval is claimed.

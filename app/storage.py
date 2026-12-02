@@ -7,8 +7,8 @@ class InMemoryStorage:
     """Mutable process-local state; service operations guard it with this lock."""
 
     def __init__(self, capacity: int = 3) -> None:
-        if capacity <= 0:
-            raise ValueError("capacity must be greater than zero")
+        if isinstance(capacity, bool) or not isinstance(capacity, int) or capacity <= 0:
+            raise ValueError("capacity must be a positive integer")
 
         self._lock = Lock()
         self._course = Course(

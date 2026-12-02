@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Course Waitlist
 
 ## Overview
@@ -18,7 +17,7 @@ The configured offering is **COURSE-001, Python Programming**, with a default ca
 
 ## Technology
 
-Python 3.11+, FastAPI, Pydantic, Uvicorn, pytest, and HTTPX. State is held in process-local memory and guarded by `threading.Lock`.
+Python 3.11+, FastAPI, Pydantic, Uvicorn, pytest, pytest-timeout, and HTTPX. State is held in process-local memory and guarded by `threading.Lock`.
 
 ## Project Structure
 
@@ -68,7 +67,7 @@ Errors use a structured `detail` object with a stable `code` and human-readable 
 
 - `404`: unknown learner.
 - `409`: already enrolled, already waitlisted, or learner is not currently enrolled when dropped.
-- `422`: invalid request data or unmet prerequisite.
+- `422`: invalid request data (`invalid_request`) or unmet prerequisite (`prerequisite_not_met`).
 
 Example:
 
@@ -101,7 +100,3 @@ One lock protects all state transitions and status snapshots within this process
 - [AI usage record](docs/ai-usage-record.md)
 - [Verification report](docs/verification-report.md)
 - [Limitations](docs/limitations.md)
-=======
-# course-waitlist-service
-AI-assisted course enrollment and FIFO waitlist management service using Python, FastAPI and Pytest.
->>>>>>> b4a036f74f54052b2445fe6370be3f7e4171b5b0

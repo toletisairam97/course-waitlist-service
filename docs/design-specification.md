@@ -67,6 +67,8 @@ flowchart TD
 
 Eligibility is checked both when joining and during promotion. A learner who becomes ineligible after joining is skipped, retained at the same relative queue position, and reconsidered on later promotion opportunities. Scanning continues until an eligible learner is found; only that learner is removed and promoted. If an earlier skipped learner becomes eligible again, their preserved position gives them priority over later eligible learners. No configurable policy engine or public prerequisite-management endpoint is provided.
 
+Changing eligibility does not itself trigger promotion. A retained learner who becomes eligible is considered on the next valid, non-duplicate enrollment request or successful drop. For example, an enrollment request that arrives after eligibility is restored promotes the earlier waitlisted learner before admitting the new requester.
+
 ## Invariants
 
 - Enrollment count stays between zero and capacity; available seats are capacity minus enrollment count.

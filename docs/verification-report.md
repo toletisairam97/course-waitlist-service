@@ -2,22 +2,24 @@
 
 ## Environment and Result
 
-Windows, project virtual environment, Python 3.14. The complete suite was run after implementation and the integrated workflow test:
+Windows, clean temporary virtual environment, Python 3.14.7. The declared requirements (including `pytest-timeout==2.4.0`) installed successfully in this environment. Final complete and focused test results:
 
 ```text
-\.venv\Scripts\python.exe -m pip install -r requirements.txt
-Succeeded; all five direct requirements were already satisfied.
+Environment: %TEMP%\course-waitlist-final-8857d5951e0c4efeb09b68d00da3d976
+python -m venv $finalVenv
+& "$finalVenv\Scripts\python.exe" -m pip install -r requirements.txt
+Install succeeded from an empty environment.
 
-\.venv\Scripts\python.exe -m pytest -v
-27 passed, 1 warning, 0 failed
+& "$finalVenv\Scripts\python.exe" -m pytest -v
+34 passed, 1 warning, 0 failed
 
-\.venv\Scripts\python.exe -m pytest tests/test_concurrency.py -v
+& "$finalVenv\Scripts\python.exe" -m pytest -v tests/test_concurrency.py
 3 passed, 1 warning, 0 failed
 ```
 
-The warning is emitted by Starlette's `TestClient`: use of `httpx` is deprecated in favor of `httpx2`. It does not fail tests. The rubric file was not found, so no score is provided.
+The warning is emitted by Starlette 1.10.0's `TestClient`. Its source first tries to import `httpx2`; because this project follows the assessment's HTTPX testing requirement and `httpx2` is not installed, it falls back to HTTPX 0.29.0 and emits `StarletteDeprecationWarning`. No warning was suppressed and no dependency was upgraded. The rubric file was not found, so no score is provided.
 
-For every automated acceptance row below, the verification command was `\.venv\Scripts\python.exe -m pytest -v`; all listed tests passed. The dedicated concurrency run was additionally verified with `\.venv\Scripts\python.exe -m pytest tests/test_concurrency.py -v` (3 passed).
+For every automated acceptance row below, the verification command was `python -m pytest -v` in the clean environment; all listed tests passed. The dedicated concurrency run was additionally verified with `python -m pytest -v tests/test_concurrency.py` (3 passed).
 
 ## Acceptance-Criteria Mapping
 
@@ -39,12 +41,14 @@ For every automated acceptance row below, the verification command was `\.venv\S
 
 ## Reproducible Commands
 
-Run these against the final dependency file and final checkout before submission:
+Reproduce the clean-environment verification from the repository root:
 
 ```powershell
-python -m pip install -r requirements.txt
-python -m pytest -v
-python -m pytest tests/test_concurrency.py -v
+$finalVenv = Join-Path $env:TEMP ("course-waitlist-final-" + [guid]::NewGuid().ToString("N"))
+python -m venv $finalVenv
+& "$finalVenv\Scripts\python.exe" -m pip install -r requirements.txt
+& "$finalVenv\Scripts\python.exe" -m pytest -v
+& "$finalVenv\Scripts\python.exe" -m pytest -v tests/test_concurrency.py
 ```
 
-These commands have been executed successfully in the workspace virtual environment. The documented base commands assume the environment is activated. This report is AI-generated verification, not independent candidate verification; the candidate's review remains pending.
+These commands have been executed successfully. The README's test commands assume the project environment is activated. This report is AI-generated verification, not independent candidate verification; the candidate's review remains pending.

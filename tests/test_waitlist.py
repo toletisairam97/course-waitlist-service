@@ -73,6 +73,10 @@ def test_new_enrollment_does_not_bypass_eligible_waitlist() -> None:
     service._set_prerequisite_completed("L002", False)
     service.drop("L001")
     service._set_prerequisite_completed("L002", True)
+    status_before_next_operation = service.get_course_status()
+
+    assert status_before_next_operation.available_seats == 1
+    assert status_before_next_operation.waitlist == ["L002"]
 
     result = service.enroll("L003")
     status = service.get_course_status()

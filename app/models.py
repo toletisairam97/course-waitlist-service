@@ -56,3 +56,12 @@ class CourseStatusResponse(BaseModel):
     waitlist_count: int
 
 
+class ErrorDetail(BaseModel):
+    code: str
+    message: str
+
+
+class ErrorResponse(BaseModel):
+    detail: ErrorDetail
+
+
