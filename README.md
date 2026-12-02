@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Course Waitlist
 
 ## Overview
@@ -100,3 +101,7 @@ One lock protects all state transitions and status snapshots within this process
 - [AI usage record](docs/ai-usage-record.md)
 - [Verification report](docs/verification-report.md)
 - [Limitations](docs/limitations.md)
+=======
+# course-waitlist-service
+AI-assisted course enrollment and FIFO waitlist management service using Python, FastAPI and Pytest.
+>>>>>>> b4a036f74f54052b2445fe6370be3f7e4171b5b0

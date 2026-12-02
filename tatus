@@ -1,0 +1,18 @@
+ .gitignore                   |   7 [32m+++[m
+ README.md                    | 102 [32m++++++++++++++++++++++++++++++++[m
+ app/__init__.py              |   1 [32m+[m
+ app/main.py                  |  36 [32m+++++++++++[m
+ app/models.py                |  58 [32m++++++++++++++++++[m
+ app/service.py               | 138 [32m+++++++++++++++++++++++++++++++++++++++++++[m
+ app/storage.py               |  31 [32m++++++++++[m
+ docs/ai-usage-record.md      |  60 [32m+++++++++++++++++++[m
+ docs/design-specification.md |  87 [32m+++++++++++++++++++++++++++[m
+ docs/limitations.md          |  11 [32m++++[m
+ docs/verification-report.md  |  50 [32m++++++++++++++++[m
+ requirements.txt             |   5 [32m++[m
+ tests/conftest.py            |  15 [32m+++++[m
+ tests/test_api.py            | 127 [32m+++++++++++++++++++++++++++++++++++++++[m
+ tests/test_concurrency.py    |  72 [32m++++++++++++++++++++++[m
+ tests/test_enrollment.py     | 125 [32m+++++++++++++++++++++++++++++++++++++++[m
+ tests/test_waitlist.py       |  94 [32m+++++++++++++++++++++++++++++[m
+ 17 files changed, 1019 insertions(+)
